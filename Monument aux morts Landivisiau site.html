@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Monument aux Morts - Landivisiau</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Georgia, serif; background: white; color: #333; }
+        .header { background: #1a1a2e; color: white; padding: 40px 20px; text-align: center; border-bottom: 3px solid #d4af37; }
+        .header h1 { font-size: 2.2em; margin-bottom: 15px; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 30px; }
+        .btn { padding: 12px; background: #d4af37; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background: #c9a227; }
+        .btn.active { background: #b89f1b; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .section h2 { color: #1a1a2e; margin-bottom: 15px; border-bottom: 2px solid #d4af37; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #1a1a2e; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px; border-bottom: 1px solid #ddd; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        a { color: #d4af37; font-weight: bold; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .search { margin: 20px 0; }
+        .search input { width: 100%; padding: 10px; border: 1px solid #d4af37; border-radius: 5px; }
+        .count { margin: 15px 0; color: #d4af37; font-weight: bold; }
+        .footer { background: #1a1a2e; color: #d4af37; text-align: center; padding: 30px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚔️ Monument aux Morts de Landivisiau ⚔️</h1>
+        <img src="https://i.postimg.cc/hzLdzQfm/300px-Landivisiau-MAM.jpg" alt="Monument" style="max-width: 400px; margin: 20px 0; border-radius: 8px; border: 3px solid #d4af37;">
+        <p>À la mémoire de ceux qui ont donné leur vie pour la France</p>
+    </div>
+    
+    <div class="container">
+        <div style="background: #f5f5f5; padding: 30px; border-radius: 8px; margin-bottom: 40px; border-left: 4px solid #d4af37;">
+            <h2 style="color: #1a1a2e; margin-bottom: 20px; border-bottom: 2px solid #d4af37; padding-bottom: 10px;">ℹ️ Informations sur le monument</h2>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">🏛️ Localisation</h3>
+                <p>Commune : Landivisiau | Département : Finistère (29) | Région : Bretagne</p>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">📅 Historique du monument</h3>
+                <p>Inauguration : 24 juin 1923 | Architecte : Plans dessinés par Jean-Marie Abgrall (1920-1923)</p>
+                <p>Des plaques commémoratives ont été ajoutées pour les conflits ultérieurs : Seconde Guerre mondiale, Indochine, Algérie et autres opérations.</p>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">🌍 Contexte historique - Première Guerre mondiale (1914-1918) : 170 morts</h3>
+                <ul style="margin-left: 20px;">
+                    <li>11 morts au moins en Belgique</li>
+                    <li>1 mort en Turquie lors de la Bataille de Sedd-Ul-Bahr (Yves Toubot)</li>
+                    <li>2 morts en Macédoine et Grèce (Hervé Riou, Paul Le Roux) lors de l'expédition de Salonique</li>
+                    <li>1 mort au Maroc (Yves Guillerm)</li>
+                    <li>1 marin disparu en mer (Jean Pierre Le Gall)</li>
+                    <li>1 mort en captivité en Allemagne (Jean Barbault)</li>
+                    <li>5 décorés : Médaille militaire et Croix de guerre</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">🌍 Deuxième Guerre mondiale (1939-1945) : 29 morts pour la France</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Jérôme Le Gall :</strong> tué à l'ennemi à Hermeton-sur-Meuse (Belgique) le 14 mai 1940 - Médaille militaire et Croix de guerre</li>
+                    <li><strong>Yves Mével :</strong> tué le 14 mai 1940 à Flavion (Belgique)</li>
+                    <li><strong>3 marins disparus en mer :</strong> François Ollivier, Hervé Paul, Jean Potard</li>
+                    <li><strong>1 marin tué à Arzew (Algérie) :</strong> Yves Picart</li>
+                    <li><strong>François Kerbrat :</strong> abattu par les Allemands le 14 juillet 1944 à Saint Méen (20 ans)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">🌍 Autres conflits</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Guerre d'Indochine :</strong> 1 mort (Richard Guyomard)</li>
+                    <li><strong>Guerre d'Algérie (1954-1962) :</strong> 4 morts (Joseph Le Deunff, Yves Bizien, Yves Quémener, Jean Tanguy)</li>
+                    <li><strong>Liban 1983 :</strong> 1 mort (Gilles Ollivier à Beyrouth)</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">📊 Statistiques complètes</h3>
+                <p><strong>Total : 261 personnes</strong></p>
+                <p>• 1914-1918 : 170 morts | • 1939-1945 : 38 morts | • Indochine : 2 morts | • Afrique du Nord : 50 morts | • Liban 1983 : 1 mort</p>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin: 40px 0 30px 0; color: #1a1a2e; border-top: 2px solid #d4af37; border-bottom: 2px solid #d4af37; padding: 20px 0;">📋 Listes nominatives par conflit</h2>
+            <button class="btn active" onclick="afficher('ww1')">1914-1918</button>
+            <button class="btn" onclick="afficher('ww2')">1939-1945</button>
+            <button class="btn" onclick="afficher('indo')">Indochine</button>
+            <button class="btn" onclick="afficher('afn')">Algérie</button>
+            <button class="btn" onclick="afficher('liban')">Liban</button>
+        </div>
+        
+        <div id="ww1" class="section active">
+            <h2>1914-1918 (170 morts)</h2>
+            <div class="search"><input type="text" placeholder="Chercher un nom..." onkeyup="chercher('ww1', this.value)"></div>
+            <table><thead><tr><th>Nom Prénom</th><th>ID MémorialGenWeb</th></tr></thead><tbody id="tableau-ww1"></tbody></table>
+            <div class="count" id="count-ww1"></div>
+        </div>
+        
+        <div id="ww2" class="section">
+            <h2>1939-1945 (38 morts)</h2>
+            <div class="search"><input type="text" placeholder="Chercher un nom..." onkeyup="chercher('ww2', this.value)"></div>
+            <table><thead><tr><th>Nom Prénom</th><th>ID MémorialGenWeb</th></tr></thead><tbody id="tableau-ww2"></tbody></table>
+            <div class="count" id="count-ww2"></div>
+        </div>
+        
+        <div id="indo" class="section">
+            <h2>Indochine (1 mort)</h2>
+            <table><thead><tr><th>Nom Prénom</th><th>ID MémorialGenWeb</th></tr></thead><tbody id="tableau-indo"></tbody></table>
+            <div class="count" id="count-indo"></div>
+        </div>
+        
+        <div id="afn" class="section">
+            <h2>Algérie (50 morts)</h2>
+            <div class="search"><input type="text" placeholder="Chercher un nom..." onkeyup="chercher('afn', this.value)"></div>
+            <table><thead><tr><th>Nom Prénom</th><th>ID MémorialGenWeb</th></tr></thead><tbody id="tableau-afn"></tbody></table>
+            <div class="count" id="count-afn"></div>
+        </div>
+        
+        <div id="liban" class="section">
+            <h2>Liban 1983 (1 mort)</h2>
+            <table><thead><tr><th>Nom Prénom</th><th>ID MémorialGenWeb</th></tr></thead><tbody id="tableau-liban"></tbody></table>
+            <div class="count" id="count-liban"></div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Monument aux Morts de Landivisiau</strong></p>
+        <p>À la mémoire de tous les morts pour la France</p>
+    </div>
+    
+    <script>
+        const donnees = {
+            ww1: [
+                ['ABGRALL Alain Marie', '10683903'],
+                ['ABGRALL Emmanuel Yves Marie', '10680397'],
+                ['ABGRALL François Marie', '10681191'],
+                ['ABGRALL Jean Louis', '10680283'],
+                ['ABGRALL Jean Marie', '1368284'],
+                ['ABGRALL Yves Marie', '10671273'],
+                ['AUFFRET Auguste Marie', '10504243'],
+                ['AUFFRET Jean François', '10679893'],
+                ['BARBAULT Jean Baptiste', '10684976'],
+                ['BARON Alain Marie', '10370191'],
+                ['BARON Pierre', '10679358'],
+                ['BÉCAM François Louis', '1368294'],
+                ['BÉCAM Jean Yves', '10671187'],
+                ['BELLEC François', '1368296'],
+                ['BELLEC Pierre', '1368297'],
+                ['BERTHOU Jean François Marie', '10673864'],
+                ['BERTHOU Paul Marie', '10679359'],
+                ['BEUZIT Jean Marie', '1368300'],
+                ['BLÉAS François Marie', '10673641'],
+                ['BOURCHIS Joseph Marie', '10670709'],
+                ['BRETON François Marie', '10679894'],
+                ['CABON Jean Yves', '1368306'],
+                ['CARIOU Yves Marie', '10136883'],
+                ['CARIVEN Jean Marie', '1368308'],
+                ['CAROFF Antoine', '1368309'],
+                ['CHARLES Alain Marie', '10681038'],
+                ['CHARLES Auguste', '10684778'],
+                ['CHARLES Claude', '1368313'],
+                ['CLEGUER Guillaume Alain Marie', '1368315'],
+                ['CLOAREC Christophe', '1368317'],
+                ['CLOAREC Jean François Marie Guillaume', '10675256'],
+                ['CLOAREC Jean Louis', '10671171'],
+                ['COCHARD Alain', '10685461'],
+                ['COLOIGNER Jean L.', '1368320'],
+                ['COLOIGNER Joseph', '1368321'],
+                ['CÔME Alphonse Casimir', '10685878'],
+                ['CONSEIL François Marie', '10682655'],
+                ['CORRE Albert', '10296613'],
+                ['CORRE Jean', '10679360'],
+                ['CORRE Jean Marie', '10675474'],
+                ['CORRE Jean Yves', '10679361'],
+                ['CORRE Joseph', '1368328'],
+                ['CORVÉ Jean', '1368329'],
+                ['COTTAING François Marie', '1368331'],
+                ['COULOIGNER Joseph Marie', '10672767'],
+                ['CREISMEAS Henri', '1368332'],
+                ['CRENN Christophe', '1368333'],
+                ['CRENN Didier', '1368334'],
+                ['CUEFF Hervé Marie', '1368335'],
+                ['CUEFF Jean François Marie', '1368336'],
+                ['DILASSER Gabriel Marie', '10677789'],
+                ['ELLOUET Gabriel Marie', '1368338'],
+                ['FAVE Jean Marie', '10671736'],
+                ['FOUILLARD Joseph Marie', '1368340'],
+                ['GALLOU François', '1368341'],
+                ['GEORGELIN François Marie', '1368342'],
+                ['GESTIN Laurent', '1368343'],
+                ['GESTIN Ollivier', '1368344'],
+                ['GOURVENNEC Jean François Marie', '10515384'],
+                ['GRALL François Louis Marie', '1368347'],
+                ['GRALL Paul Yves Marie', '10027287'],
+                ['GROVALET Jean François', '1368349'],
+                ['GUEGUEN Hervé Marie', '10681335'],
+                ['GUÉGUEN Jean François Marie', '10677754'],
+                ['GUÉGUEN Jean Pierre Marie', '10369266'],
+                ['GUEGUEN Yves Marie', '1368351'],
+                ['GUILLERM Charles', '10680670'],
+                ['GUILLERM François', '1368356'],
+                ['GUILLERM Paul François Marie', '1368357'],
+                ['GUILLERM Yves Marie', '10679362'],
+                ['GUILLOU Alain', '1368359'],
+                ['GUILLOU André Antoine Marie', '10679896'],
+                ['HEMERY Auguste Joseph Marie', '1368363'],
+                ['HEMERY Claude François Marie', '10681194'],
+                ['INIZAN Ollivier Louis', '1368366'],
+                ['IRVOAS Jean Marie', '10671739'],
+                ['JACQ François Marie', '10671310'],
+                ['JACQ Goulven', '1368369'],
+                ['JAFFRES Auguste Olivier', '10679363'],
+                ['JAFFRES François Marie', '10678945'],
+                ['JOURDREN Guillaume', '1368372'],
+                ['KERBIRIOU Gabriel Marie', '1368373'],
+                ['KERBRAT François Marie', '1368374'],
+                ['KERBRAT Jean', '1368375'],
+                ['KERBRAT Nicolas', '10671738'],
+                ['KERBRAT Yves Marie', '10679897'],
+                ['KERFORN Alain', '1368379'],
+                ['KERGOAT René Jean Marie', '10671740'],
+                ['KERHERVÉ Victor Marie', '10500580'],
+                ['KERIEL François M.', '1368382'],
+                ['KERLEROUX Jérôme', '1368383'],
+                ['KERRIOU Jean Marie', '11187602'],
+                ['KERRIOU Louis', '1368385'],
+                ['LAGADEC Jean L.', '1368386'],
+                ['LANDURE Louis Henri', '10671741'],
+                ['LAURENT Jean Marie', '10679898'],
+                ['LE BARS Jean François Marie', '10162583'],
+                ['LE BER Thivisiau Hyacinthe Jean Marie', '10314365'],
+                ['LE BIHAN Antoine François Marie', '1368394'],
+                ['LE BIHAN Jean François Marie', '10681195'],
+                ['LE DUC Yves Marie', '1368397'],
+                ['LE DUFF Jean Louis', '1368398'],
+                ['LE FAIVRE Louis', '1368399'],
+                ['LE GALL Jean Pierre', '1368400'],
+                ['LE GALL Joseph Marie', '10680156'],
+                ['LE GALL Nicolas', '1368402'],
+                ['LE GUEN Jacques', '1368405'],
+                ['LE GUYADER DESPRÉES Jean Marie Alexandre', '1368406'],
+                ['LE ROUX François', '1368409'],
+                ['LE ROUX François M.', '1368408'],
+                ['LE ROUX Paul Marie', '10678114'],
+                ['LE ROY Louis', '1368413'],
+                ['LE RUE Jean M.', '1368414'],
+                ['LEA Joseph Marie', '1368415'],
+                ['LEON Jean M.', '1368416'],
+                ['MARC Henri', '10681196'],
+                ['MARTIN Yves Marie', '10679899'],
+                ['MENEZ François M.', '1368419'],
+                ['MENEZ Joseph François Marie', '10681197'],
+                ['MINGAM Henri Marie', '10681198'],
+                ['MINGAM Pierre Jacques Marie', '10679900'],
+                ['MIOSSEC Jean Pierre Jacques Marie', '10679901'],
+                ['MOGUEROU Jean Marie', '10681199'],
+                ['MUZELLEC Hervé', '10680453'],
+                ['MUZELLEC Pierre', '10144164'],
+                ['OFFRET Joseph', '1368432'],
+                ['ORDRENOU Louis Hervé Marie', '1368435'],
+                ['PENANCREAC\'H Nicolas', '1368438'],
+                ['PENDUFF François Marie', '10162019'],
+                ['PENGUILLY Maurice Jean Louis Marie', '10681200'],
+                ['PENGUILLY Paul Hervé', '10681201'],
+                ['PENGUILLY Yves', '1368442'],
+                ['PERSON Etienne Marie', '1368443'],
+                ['PLANTEC François', '1368445'],
+                ['PLANTEC Joseph Gabriel Marie', '1368446'],
+                ['PODER Auguste Hervé Marie', '1368447'],
+                ['PONT Jean François Marie', '1368448'],
+                ['POSTEC Alain Marie', '1368449'],
+                ['POULIQUEN Auguste Marie', '10676660'],
+                ['POULIQUEN Emile Gillet', '1368452'],
+                ['POULIQUEN Jean François', '10679012'],
+                ['POULIQUEN Louis', '1368454'],
+                ['POULIQUEN Yves', '1368455'],
+                ['PRIGENT Auguste Marie', '1368456'],
+                ['PRIGENT Jean Louis Marie', '10162047'],
+                ['QUÉAU François Louis Marie', '10675518'],
+                ['QUÉINNEC Louis Joseph Anne Jean Marie', '10672256'],
+                ['QUÉLENNEC Jean François Marie', '10671616'],
+                ['QUELENNEC Jean Marie', '10674628'],
+                ['QUÉMÉNER Paul Marie Joseph', '10679364'],
+                ['QUENTRIC François Marie', '1368464'],
+                ['QUERE Guillaume', '1368465'],
+                ['QUERE Louis', '1368466'],
+                ['QUERE Ollivier Marie', '1368467'],
+                ['RAOUL Louis', '1368468'],
+                ['RIOU Hervé Marie', '1368469'],
+                ['RIOUALLEC Yves Marie', '10679365'],
+                ['ROLLAND Louis', '1368472'],
+                ['ROPARS Hervé Marie', '10676016'],
+                ['ROPARS Yves Marie', '10679366'],
+                ['ROUÉ Yves Marie', '10681202'],
+                ['SPARFEL François', '1368476'],
+                ['TANGUY François', '1368477'],
+                ['TANGUY François', '1368478'],
+                ['THEPAUT Louis', '1368481'],
+                ['TOURBOT Yves Marie', '10681203'],
+                ['TREGUIER Pierre Marie', '1368483'],
+                ['VIGOUROUX Pierre François', '10674641'],
+                ['YVINEC Alain', '10685091']
+            ],
+            ww2: [
+                ['ABGRALL Joseph', '1368286'],
+                ['BASTARD Louis', '1368293'],
+                ['BLEAS Louis', '1368303'],
+                ['CAROFF Derrien', '1368311'],
+                ['CAROFF Louis', '1368310'],
+                ['CORVE Jean François', '1368330'],
+                ['GESTIN Louis', '1368345'],
+                ['GUEGUEN Élie', '1368354'],
+                ['HEMERY François Louis', '10321250'],
+                ['GUIVARCH Jean F.', '1368361'],
+                ['KERBRAT François', '10677378'],
+                ['LARVOR Corentin', '1368388'],
+                ['LARVOR François', '1368389'],
+                ['LE BER Paul Léon Marie', '1368392'],
+                ['LE GALL Jérôme Marie', '1368403'],
+                ['LE GOFF Jean', '1368404'],
+                ['LE JEUNE Jean François', '1368407'],
+                ['LE ROUX François', '1368411'],
+                ['LE ROUX Pierre', '1368412'],
+                ['MENEZ François Marie', '1368421'],
+                ['MENEZ Yves Marie', '1368422'],
+                ['MERER Pierre', '1368423'],
+                ['MEUDEC Émile', '1368424'],
+                ['MEVEL Yves Marie', '1368425'],
+                ['OLLIVIER François Marie', '1368433'],
+                ['PARC Jean François Yves', '10327399'],
+                ['PAUL Hervé Julien Olivier', '10324530'],
+                ['PICARD Yves Marie Sulpice', '1368444'],
+                ['POTARD Jean Marie', '10324785'],
+                ['ROHOU Théodore', '1368471'],
+                ['TANGUY Henri', '1368479'],
+                ['BIZIEN Louis', '1368303'],
+                ['LE DEUNFF Joseph', '10672208'],
+                ['QUÉMÉMER Yves', '10680354'],
+                ['TANGUY Jean Louis', '10680639'],
+                ['OLLIVIER Gilles', '9962271'],
+                ['GUYOMARD Richard', '1368362'],
+                ['TANGUY Jean Louis', '10680639']
+            ],
+            indo: [
+                ['GUYOMARD Richard Yves Marie', '1368362']
+            ],
+            afn: [
+                ['CAROFF Derrien', '1368311'],
+                ['LE DEUNFF Joseph', '10672208'],
+                ['QUEMENER Yves Jacques Marie', '10680354'],
+                ['TANGUY Jean Louis', '10680639']
+            ],
+            liban: [
+                ['OLLIVIER Gilles Marie', '9962271']
+            ]
+        };
+        
+        function remplir(section) {
+            const tbody = document.getElementById('tableau-' + section);
+            const count = document.getElementById('count-' + section);
+            tbody.innerHTML = '';
+            donnees[section].forEach(person => {
+                const row = `<tr><td><strong>${person[0]}</strong></td><td><a href="https://www.memorialgenweb.org/memorial3/sep/fr/fiche_texte.php?id=${person[1]}" target="_blank">${person[1]}</a></td></tr>`;
+                tbody.innerHTML += row;
+            });
+            count.textContent = 'Total: ' + donnees[section].length + ' noms';
+        }
+        
+        function afficher(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Charger les données UNIQUEMENT quand on clique sur l'onglet
+            remplir(section);
+        }
+        
+        function chercher(section, texte) {
+            const rows = document.querySelectorAll('#tableau-' + section + ' tr');
+            rows.forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(texte.toLowerCase()) ? '' : 'none';
+            });
+        }
+        
+        // Initialisation - NE PAS afficher les données au chargement
+        // Les données s'affichent uniquement quand on clique sur les onglets
+    </script>
+</body>
+</html>
